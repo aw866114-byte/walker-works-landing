@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Walker Works — The app that runs your whole trade business</title>
+<meta name="description" content="Quotes, jobs, invoices, expenses, your pipeline and your numbers — the whole trade business in one app. GST-ready, built for the phone. $39/month, everything included.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#f5f1ea; --ink:#1f2226; --navy:#1b1b2b; --copper:#a8763d; --gold:#c8a24c;
+    --mute:#6b6357; --line:#e4ddd0;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,.serif{font-family:'Lora',Georgia,serif}
+  .topbar{height:5px;background:var(--copper)}
+  header{background:var(--navy);color:var(--cream);padding:22px 6vw;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+  .brand{font-family:'Lora',Georgia,serif;font-size:30px;font-weight:700;letter-spacing:.5px}
+  .brand .w2{color:var(--copper)}
+  .brand .tag{display:block;font-family:'Inter';font-size:10.5px;letter-spacing:3px;text-transform:uppercase;color:#9a94a5;margin-top:4px;font-weight:500}
+  .hcontact{text-align:right;font-size:14px}
+  .hcontact .ph{font-family:'Lora',serif;font-size:20px;font-weight:600}
+  .hcontact .sub{font-size:10.5px;letter-spacing:2px;text-transform:uppercase;color:#9a94a5;margin-top:2px}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 6vw}
+  .hero{text-align:center;padding:74px 6vw 64px}
+  .mark{width:66px;height:66px;margin:0 auto 26px}
+  .eyebrow{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--copper);font-weight:600;margin-bottom:20px}
+  .hero h1{font-size:clamp(32px,5.2vw,52px);line-height:1.12;font-weight:700;max-width:16ch;margin:0 auto 22px}
+  .hero p.lead{font-size:clamp(17px,2.2vw,20px);color:var(--mute);max-width:56ch;margin:0 auto 34px}
+  .btn{display:inline-block;background:var(--copper);color:#fff;text-decoration:none;font-weight:600;font-size:17px;padding:16px 38px;border-radius:8px;transition:background .15s,transform .15s}
+  .btn:hover{background:#946331;transform:translateY(-1px)}
+  .btn.ghost{background:transparent;color:var(--copper);border:1.5px solid var(--copper);margin-left:10px}
+  .btn.ghost:hover{background:rgba(168,118,61,.08)}
+  .microcopy{font-size:13.5px;color:var(--mute);margin-top:16px}
+  section.band{border-top:1px solid var(--line);padding:64px 0}
+  .kicker{text-align:center;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--copper);font-weight:600;margin-bottom:10px}
+  h2.sec{text-align:center;font-size:clamp(26px,3.4vw,34px);font-weight:700;margin-bottom:12px}
+  .subsec{text-align:center;color:var(--mute);max-width:54ch;margin:0 auto 44px;font-size:16px}
+  .feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:26px}
+  .feat{background:#fffdf9;border:1px solid var(--line);border-radius:12px;padding:28px 26px}
+  .feat .fi{width:44px;height:44px;border-radius:10px;background:rgba(168,118,61,.1);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+  .feat h3{font-size:19px;font-weight:600;margin-bottom:8px}
+  .feat p{font-size:15px;color:var(--mute)}
+  .planwrap{max-width:420px;margin:0 auto}
+  .plan{background:#fffdf9;border:2px solid var(--copper);border-radius:16px;padding:34px 30px;text-align:center;box-shadow:0 12px 34px rgba(168,118,61,.14);position:relative}
+  .plan .badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--copper);color:#fff;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;font-weight:600;padding:5px 16px;border-radius:20px}
+  .plan .pname{font-family:'Lora',serif;font-size:23px;font-weight:600;margin-bottom:6px}
+  .plan .price{font-family:'Lora',serif;font-size:46px;font-weight:700;color:var(--ink)}
+  .plan .price small{font-size:17px;color:var(--mute);font-weight:500}
+  .plan ul{list-style:none;margin:20px 0 22px;text-align:left;font-size:15px}
+  .plan ul li{padding:7px 0 7px 28px;position:relative;color:#3a3a3a}
+  .plan ul li:before{content:"";position:absolute;left:0;top:13px;width:14px;height:8px;border-left:2px solid var(--copper);border-bottom:2px solid var(--copper);transform:rotate(-45deg)}
+  .plan .fineprint{font-size:13px;color:var(--mute);margin-top:14px}
+  .cta{background:var(--navy);color:var(--cream);text-align:center;padding:70px 6vw}
+  .cta h2{color:var(--cream);font-size:clamp(26px,3.6vw,36px);margin-bottom:16px}
+  .cta p{color:#b9b3c2;max-width:48ch;margin:0 auto 30px}
+  footer{background:#15151f;color:#8f8a99;text-align:center;padding:30px 6vw;font-size:13.5px}
+  footer a{color:var(--copper);text-decoration:none}
+  .center{text-align:center}
+  @media(max-width:560px){.hcontact{text-align:left}.btn.ghost{margin-left:0;margin-top:12px}}
+</style>
+</head>
+<body>
+<div class="topbar"></div>
+<header>
+  <div class="brand">Walker <span class="w2">Works</span><span class="tag">The app that runs your trade business</span></div>
+  <div class="hcontact">
+    <div class="ph">+61 478 271 516</div>
+    <div class="sub">Andrew Walker &middot; Direct line</div>
+  </div>
+</header>
+
+<section class="hero">
+  <svg class="mark" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Walker Works">
+    <circle cx="50" cy="50" r="46" stroke="#c8a24c" stroke-width="3"/>
+    <text x="50" y="70" text-anchor="middle" font-family="Lora, Georgia, serif" font-size="56" font-weight="700" fill="#c8a24c">W</text>
+  </svg>
+  <div class="eyebrow">For tradies &middot; not accountants</div>
+  <h1>Run the whole job from one app.</h1>
+  <p class="lead">Quote on the spot, schedule the work, track what it costs, send a GST-ready invoice, and see your numbers &mdash; all from your phone. The whole trade business in one place. No shoebox of receipts, no wrestling with Xero.</p>
+  <a class="btn" href="https://walker-works.vercel.app" target="_blank" rel="noopener">Start free &rarr;</a>
+  <a class="btn ghost" href="#features">See what's included</a>
+  <div class="microcopy">Free to start &middot; no card needed &middot; $39/month for the lot</div>
+</section>
+
+<section class="band" id="features">
+  <div class="wrap">
+    <div class="kicker">What it does</div>
+    <h2 class="sec">Everything from first call to paid</h2>
+    <p class="subsec">Most apps do one slice and charge you for the rest. Walker Works does the whole job, and it's all in the one price.</p>
+    <div class="feats">
+      <div class="feat">
+        <div class="fi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#a8763d" stroke-width="2"><path d="M4 4h16v13H4z"/><path d="M8 21h8M12 17v4"/></svg></div>
+        <h3>Quote in 60 seconds</h3>
+        <p>Win the job before you leave the driveway. Build and send the quote from your phone while you're still standing there &mdash; they approve it online.</p>
+      </div>
+      <div class="feat">
+        <div class="fi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#a8763d" stroke-width="2"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg></div>
+        <h3>GST-ready tax invoices</h3>
+        <p>Your name, ABN and logo on every invoice, with the GST worked out for you &mdash; Subtotal, GST, Total. Looks like a real business, because you are one.</p>
+      </div>
+      <div class="feat">
+        <div class="fi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#a8763d" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg></div>
+        <h3>Your whole pipeline</h3>
+        <p>Track every lead from first call to won, with notes and follow-ups. Every customer's quotes, jobs and invoices in one history.</p>
+      </div>
+      <div class="feat">
+        <div class="fi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#a8763d" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></div>
+        <h3>Jobs, schedule &amp; field view</h3>
+        <p>Put the work on the calendar and run it from your phone on site &mdash; before-and-after photos, one-tap navigation, mark it done as you go.</p>
+      </div>
+      <div class="feat">
+        <div class="fi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#a8763d" stroke-width="2"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div>
+        <h3>Expenses &amp; job profit</h3>
+        <p>Log expenses against the job and see what each one actually made you. Every dollar you spend connected to the work that earned it.</p>
+      </div>
+      <div class="feat">
+        <div class="fi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#a8763d" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+        <h3>Wages, reports &amp; GST</h3>
+        <p>Work out your crew's wages, super and PAYG and keep the record (you lodge STP through your own tool), then see the numbers that run the business &mdash; income, GST, what's outstanding, your top customers, month by month.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="pricing">
+  <div class="wrap">
+    <div class="kicker">One fair price</div>
+    <h2 class="sec">Everything's in it. $39 a month.</h2>
+    <p class="subsec">Not a stripped-back starter tier, not a per-feature upsell. The whole app, one price &mdash; cheaper than Xero, and it does more of your actual job.</p>
+    <div class="planwrap">
+      <div class="plan">
+        <div class="badge">Everything included</div>
+        <div class="pname">Walker Works</div>
+        <div class="price">$39<small>/month</small></div>
+        <ul>
+          <li>Quotes &amp; GST tax invoices</li>
+          <li>Lead pipeline &amp; customer history</li>
+          <li>Jobs, scheduling &amp; field view</li>
+          <li>Time, expenses &amp; job profit</li>
+          <li>Wages &amp; super</li>
+          <li>Reports, GST &amp; business health</li>
+          <li>Team access</li>
+        </ul>
+        <a class="btn" href="https://walker-works.vercel.app" target="_blank" rel="noopener" style="width:100%">Start free &rarr;</a>
+        <div class="fineprint">Free to start, no card needed. Cancel anytime.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <h2>Stop running your business off a whiteboard and a shoebox.</h2>
+  <p>Quote on the spot, run the job from your phone, invoice on site and see exactly what you made &mdash; all in the one app, for $39 a month.</p>
+  <a class="btn" href="https://walker-works.vercel.app" target="_blank" rel="noopener">Start free &rarr;</a>
+</section>
+
+<footer>
+  Walker Works &middot; <a href="https://walkerworks.co">walkerworks.co</a> &middot; +61 478 271 516 &middot; Andrew Walker
+</footer>
+</body>
+</html>
